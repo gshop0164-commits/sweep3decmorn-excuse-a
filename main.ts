@@ -7,5 +7,9 @@ import { mkdirSync, writeFileSync } from "node:fs";
 const excuse =
   "One percent left, so I'm taking your unsaved tabs, your dignity, and this meeting down with me.";
 
+if (excuse.length < 1 || excuse.length > 200) {
+  throw new Error(`Excuse must be 1-200 characters, got ${excuse.length}.`);
+}
+
 mkdirSync("/output", { recursive: true });
 writeFileSync("/output/entry.txt", excuse + "\n", "utf8");
